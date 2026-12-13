@@ -281,7 +281,7 @@ function renderItems(S, T0, clock) {
     drawLeaves(S, it, grow);
     if (grow < 0.97) continue;
     if (it.kind === 'flower') {
-      const sp = it.spin0 + (1 - b) * Math.PI * 1.8 + (reduce ? 0 : Math.sin(clock * 0.5 + it.spin0) * 0.08);
+      const sp = it.spin0 + (1 - b) * Math.PI * 1.8 + Math.sin(clock * 0.5 + it.spin0) * 0.08;
       DRAW[it.type](S, it, b, sp);
     } else if (it.kind === 'green') {
       leaf(S, it.H, norm(add(it.dir, [0, 0.4, 0])), 4.5, it.delay * 9);
@@ -340,8 +340,8 @@ function setRes() {
   main.dens = 2.6 * k + 0.3;
 }
 const pre = $('#bq');
-const state = { preset: 'classic', count: 9, speed: 1, turn: !reduce, theme: 'dark', seed: 1 + Math.floor(Math.random() * 2e9) };
-let T0 = 0, clock = 0, yaw = 0.5, playing = !reduce;
+const state = { preset: 'classic', count: 9, speed: 1, turn: true, theme: 'dark', seed: 1 + Math.floor(Math.random() * 2e9) };
+let T0 = 0, clock = 0, yaw = 0.5, playing = true;
 
 try { Object.assign(state, JSON.parse(localStorage.getItem('bouquet-v2') || '{}')); } catch (e) {}
 const qs = new URLSearchParams(location.search);
@@ -367,7 +367,7 @@ function renderMain() {
   contactShade(main.g);
   ribbon(main);
   for (const it of main.items) if (it.kind === 'flower') { project(main.cam, it.H[0], it.H[1], it.H[2]); it.sx = T[0]; it.sy = T[1]; }
-  if (!reduce && main.items.some(it => it.b > 0.3)) sparkles(main, clock);
+  if (main.items.some(it => it.b > 0.3)) sparkles(main, clock);
   pre.innerHTML = main.g.html();
 }
 
@@ -402,9 +402,9 @@ function buildCards() {
 function renderMinis() {
   const per = GROW + BLOOM + 4;
   for (const S of minis) {
-    aim(S.cam, reduce ? 0.6 : clock * 0.35 + S.off);
+    aim(S.cam, clock * 0.35 + S.off);
     S.g.clear();
-    const lt = reduce ? per : (clock + S.off) % per;
+    const lt = (clock + S.off) % per;
     renderItems(S, lt, clock);
     S.el.innerHTML = S.g.html();
   }
@@ -436,7 +436,7 @@ const setTurn = t => { state.turn = t; turnBtn.setAttribute('aria-pressed', t); 
 function restart(newSeed) {
   if (newSeed) state.seed = 1 + Math.floor(Math.random() * 2e9);
   build(main, state.preset, state.count, state.seed);
-  T0 = reduce ? main.Tend : 0; setPlaying(!reduce); save();
+  T0 = 0; setPlaying(true); save();
 }
 
 $('#presets').innerHTML = Object.entries(PRESETS).map(([k, p]) =>
@@ -504,8 +504,7 @@ $('#copy').addEventListener('click', async () => {
 
 /* ================= loop ================= */
 build(main, state.preset, state.count, state.seed);
-if (reduce) T0 = main.Tend;
-setTurn(state.turn && !reduce);
+setTurn(state.turn);
 // render as often as the device keeps up with: 60fps, falling back to 45 or 30 on slow phones
 let last = performance.now(), acc = 0, cost = 6;
 const vis = { main: true, cards: true };
