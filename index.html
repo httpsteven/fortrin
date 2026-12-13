@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowers for you</title>
+<meta name="description" content="A bouquet that grows and blooms in 3D, drawn entirely in text characters. Pick a bouquet and watch every flower spiral open.">
+<meta property="og:title" content="Flowers for you">
+<meta property="og:description" content="A 3D ASCII bouquet that blooms just for you.">
+<meta name="theme-color" content="#0c0910">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=IBM+Plex+Mono:wght@600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="hero">
+<header class="band top">
+  <div class="wrap head">
+    <h1 class="sr">Flowers for you</h1>
+    <button id="themeBtn" class="icon" type="button" aria-label="Switch to light mode"></button>
+  </div>
+</header>
+
+<main class="band" style="padding-top:8px">
+  <div class="wrap stage">
+    <div class="art" id="art">
+      <div class="artrow">
+        <pre id="bq" class="ascii" role="img" aria-label="A three-dimensional ASCII art bouquet slowly turning as its flowers bloom. Tap for the next bouquet"></pre>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="stepper" role="group" aria-label="Choose a bouquet">
+        <button type="button" id="prevP" aria-label="Previous bouquet"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <output id="pName" aria-live="polite"></output>
+        <button type="button" id="nextP" aria-label="Next bouquet"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+
+      <details class="more" id="more">
+        <summary>More options <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="panel box">
+          <div class="col">
+            <fieldset>
+              <legend>All bouquets</legend>
+              <div class="chips" id="presets"></div>
+            </fieldset>
+          </div>
+          <div class="col">
+            <div>
+              <label class="lb" for="count">Stems <output id="countOut">9</output></label>
+              <input type="range" id="count" min="3" max="14" step="1" value="9">
+            </div>
+            <div>
+              <label class="lb" for="scrub">Bloom <output id="scrubOut">0%</output></label>
+              <input type="range" id="scrub" min="0" max="1000" step="1" value="0">
+            </div>
+          </div>
+          <div class="col">
+            <div class="btns">
+              <button id="play" class="main" type="button">Pause</button>
+              <button id="replay" type="button">Replay</button>
+              <button id="shuffle" type="button">Shuffle</button>
+            </div>
+            <div class="row">
+              <button id="turn" type="button" aria-pressed="true">Turning</button>
+              <fieldset class="seg small" aria-label="Speed">
+                <input type="radio" name="speed" id="s-slow" value="0.5"><label for="s-slow">Slow</label>
+                <input type="radio" name="speed" id="s-norm" value="1"><label for="s-norm">Normal</label>
+                <input type="radio" name="speed" id="s-fast" value="2"><label for="s-fast">Fast</label>
+              </fieldset>
+            </div>
+            <div>
+              <button id="copy" type="button" class="wide">Copy link</button>
+              <output id="copyOut" class="copyout"></output>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</main>
+</div>
+
+<section class="band about" aria-labelledby="ab">
+  <div class="wrap">
+    <h2 id="ab">What's in the bouquet</h2>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
